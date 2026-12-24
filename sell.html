@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--SEO-->
+  <meta name="theme-color" content="#08090B">
+  <link rel="manifest" href="/i-port-site/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/i-port-site/assets/css/app.css">
+  <link rel="icon" href="/i-port-site/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div data-header></div>
+
+  <main id="main">
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:22px">
+          <div>
+            <span class="eyebrow">Выкуп</span>
+            <h1 class="h2" style="margin-top:10px">Оценка вашего iPhone</h1>
+            <p class="lead" style="margin-top:10px;max-width:560px">Ответьте на несколько вопросов — покажем предварительный диапазон. Финальную цену подтверждаем после осмотра.</p>
+          </div>
+        </div>
+
+        <div class="wizard">
+          <div>
+            <div class="wizard__steps" id="steps" aria-hidden="true"></div>
+            <div class="card">
+              <div class="wizard__panel" id="panel"></div>
+              <div class="wizard__nav">
+                <button class="btn btn--ghost" type="button" id="prevBtn">← Назад</button>
+                <button class="btn btn--primary" type="button" id="nextBtn" style="margin-left:auto">Далее →</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="result-card" aria-live="polite">
+            <span class="eyebrow">Предварительная оценка</span>
+            <div class="result-price" id="resultPrice" style="margin-top:12px">—</div>
+            <div class="result-hint" id="resultHint">Заполните параметры устройства</div>
+            <div id="resultBreakdown" style="margin-top:16px"></div>
+            <div id="resultActions" style="margin-top:18px;display:none" class="stack gap-sm">
+              <button class="btn btn--primary btn--block" type="button" id="sellBtn">Продать устройство</button>
+              <a class="btn btn--accent2 btn--block" id="tradeLink" href="/tradein">Обменять устройство</a>
+              <a class="btn btn--ghost btn--block" id="tgLink" href="/seller" target="_blank" rel="noopener">Связаться с продавцом</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="leadSection" hidden>
+      <div class="container" style="max-width:720px">
+        <h2 class="h2" style="margin-bottom:10px">Оставить заявку</h2>
+        <p class="lead" style="margin-bottom:22px">Продавец получит расчёт и фотографии, свяжется с вами и подтвердит цену.</p>
+        <form class="card card--light stack gap-md" id="leadForm" novalidate>
+          <div class="grid grid--2">
+            <div class="field"><label for="lfName">Имя</label><input class="input" id="lfName" name="name" autocomplete="name" placeholder="Как к вам обращаться"></div>
+            <div class="field"><label for="lfContact">Телефон или @username *</label><input class="input" id="lfContact" name="contact" required autocomplete="tel" placeholder="+7 999 000-00-00"></div>
+          </div>
+          <div class="field"><label for="lfComment">Комментарий</label><textarea class="textarea" id="lfComment" name="comment" placeholder="Что ещё важно знать о состоянии устройства"></textarea></div>
+          <input type="hidden" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <label class="row" style="gap:8px;font-size:13px;align-items:flex-start">
+            <input type="checkbox" id="lfConsent" required style="margin-top:3px">
+            <span>Согласен на обработку персональных данных. <a href="/privacy" style="text-decoration:underline">Политика конфиденциальности</a></span>
+          </label>
+          <button class="btn btn--primary btn--lg" type="submit" id="lfSubmit">Отправить заявку</button>
+          <p id="lfStatus" role="status" style="font-size:14px"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div data-tabbar></div>
+
+  <script src="/i-port-site/assets/js/core.js"></script>
+  <script src="/i-port-site/assets/js/cards.js"></script>
+  <script src="/i-port-site/assets/js/sell.js"></script>
+</body>
+</html>

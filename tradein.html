@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--SEO-->
+  <meta name="theme-color" content="#08090B">
+  <link rel="manifest" href="/i-port-site/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/i-port-site/assets/css/app.css">
+  <link rel="icon" href="/i-port-site/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div data-header></div>
+
+  <main id="main">
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:22px">
+          <div>
+            <span class="eyebrow">Обмен с доплатой</span>
+            <h1 class="h2" style="margin-top:10px">Соберите обмен</h1>
+            <p class="lead" style="margin-top:10px;max-width:600px">Слева — ваш телефон, справа — тот, что хотите получить. Разницу посчитаем сразу.</p>
+          </div>
+        </div>
+
+        <div class="tradein-grid">
+          <div class="tradein-side">
+            <h2 class="h3" style="font-size:1.05rem">Ваш телефон</h2>
+            <div class="field">
+              <label for="tiModel">Модель</label>
+              <select class="select" id="tiModel"></select>
+            </div>
+            <div class="grid grid--2" style="gap:10px">
+              <div class="field">
+                <label for="tiStorage">Память</label>
+                <select class="select" id="tiStorage"></select>
+              </div>
+              <div class="field">
+                <label for="tiBattery">Аккумулятор</label>
+                <select class="select" id="tiBattery">
+                  <option value="95">95–100%</option>
+                  <option value="90" selected>90–94%</option>
+                  <option value="85">85–89%</option>
+                  <option value="80">80–84%</option>
+                  <option value="72">Меньше 80%</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid--2" style="gap:10px">
+              <div class="field">
+                <label for="tiScreen">Экран</label>
+                <select class="select" id="tiScreen">
+                  <option value="perfect">Идеальный</option>
+                  <option value="scratches">Царапины</option>
+                  <option value="cracked">Трещины</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tiBody">Корпус</label>
+                <select class="select" id="tiBody">
+                  <option value="perfect">Как новый</option>
+                  <option value="minor">Потёртости</option>
+                  <option value="dents">Вмятины</option>
+                  <option value="damaged">Сильные повреждения</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tiRepairs">Ремонты</label>
+              <select class="select" id="tiRepairs">
+                <option value="none">Не было</option>
+                <option value="minor">Мелкий ремонт</option>
+                <option value="screen_replaced">Меняли экран</option>
+                <option value="major">Серьёзный ремонт</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tradein-swap" aria-hidden="true" id="swapIcon"></div>
+
+          <div class="tradein-side">
+            <h2 class="h3" style="font-size:1.05rem">Хотите получить</h2>
+            <div class="field">
+              <label for="tiTarget">Устройство из каталога</label>
+              <select class="select" id="tiTarget"></select>
+            </div>
+            <div id="targetPreview" class="card" style="padding:16px;display:grid;gap:10px">
+              <p class="muted" style="font-size:14px">Выберите устройство из списка.</p>
+            </div>
+            <p class="muted" style="font-size:13px">Нет подходящего? <a href="/catalog" style="text-decoration:underline">Посмотреть весь каталог</a></p>
+          </div>
+        </div>
+
+        <div class="tradein-total">
+          <div>
+            <span class="eyebrow">Доплата</span>
+            <div class="result-price" id="tiExtra" style="margin-top:8px">—</div>
+            <p class="result-hint" id="tiHint">Заполните параметры слева</p>
+          </div>
+          <div class="stack gap-sm" style="min-width:220px">
+            <button class="btn btn--primary btn--lg btn--block" type="button" id="tiSubmit" disabled>Оставить заявку на обмен</button>
+            <span class="muted" style="font-size:12.5px;text-align:center">Предварительный расчёт. Финальную сумму подтверждаем после осмотра.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="leadSection" hidden>
+      <div class="container" style="max-width:720px">
+        <h2 class="h2" style="margin-bottom:10px">Заявка на обмен</h2>
+        <p class="lead" style="margin-bottom:22px" id="leadSummary"></p>
+        <form class="card card--light stack gap-md" id="leadForm" novalidate>
+          <div class="grid grid--2">
+            <div class="field"><label for="lfName">Имя</label><input class="input" id="lfName" name="name" autocomplete="name"></div>
+            <div class="field"><label for="lfContact">Телефон или @username *</label><input class="input" id="lfContact" name="contact" required autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="lfComment">Комментарий</label><textarea class="textarea" id="lfComment" name="comment"></textarea></div>
+          <input type="hidden" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <label class="row" style="gap:8px;font-size:13px;align-items:flex-start">
+            <input type="checkbox" id="lfConsent" required style="margin-top:3px">
+            <span>Согласен на обработку персональных данных. <a href="/privacy" style="text-decoration:underline">Политика</a></span>
+          </label>
+          <button class="btn btn--primary btn--lg" type="submit" id="lfSubmit">Отправить заявку</button>
+          <p id="lfStatus" role="status" style="font-size:14px"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div data-tabbar></div>
+
+  <script src="/i-port-site/assets/js/core.js"></script>
+  <script src="/i-port-site/assets/js/cards.js"></script>
+  <script src="/i-port-site/assets/js/tradein.js"></script>
+</body>
+</html>

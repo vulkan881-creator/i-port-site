@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Админка — I'PORT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#08090B">
+  <link rel="manifest" href="/i-port-site/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/i-port-site/assets/css/app.css">
+  <link rel="stylesheet" href="/i-port-site/assets/css/admin.css">
+  <link rel="icon" href="/i-port-site/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin-body">
+
+  <!-- Экран входа -->
+  <div id="loginScreen" class="admin-login">
+    <form class="card admin-login__card" id="loginForm">
+      <div class="logo" style="margin-bottom:18px"><span class="logo-mark">I</span><span>I'PORT · админка</span></div>
+      <h1 class="h3" style="margin-bottom:6px">Вход для владельца</h1>
+      <p class="muted" style="font-size:14px;margin-bottom:18px">Доступ только к данным вашего магазина.</p>
+      <div class="field"><label for="lgEmail">E-mail</label><input class="input" id="lgEmail" name="email" type="email" autocomplete="username" required></div>
+      <div class="field" style="margin-top:12px"><label for="lgPass">Пароль</label><input class="input" id="lgPass" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn--primary btn--block btn--lg" type="submit" style="margin-top:18px">Войти</button>
+      <p id="lgStatus" role="status" style="margin-top:12px;font-size:13.5px;color:var(--accent)"></p>
+    </form>
+  </div>
+
+  <!-- Приложение -->
+  <div id="app" hidden>
+    <header class="admin-top">
+      <div class="row" style="gap:10px">
+        <span class="logo-mark" aria-hidden="true">I</span>
+        <div>
+          <div style="font-weight:800;font-size:15px" id="adminShopName">I'PORT</div>
+          <div class="muted" style="font-size:12px" id="adminUser">—</div>
+        </div>
+      </div>
+      <button class="icon-btn" type="button" id="logoutBtn" aria-label="Выйти">⎋</button>
+    </header>
+
+    <main class="admin-main" id="adminMain"></main>
+
+    <nav class="admin-nav" id="adminNav" aria-label="Разделы админки"></nav>
+  </div>
+
+  <div class="toast-host"></div>
+
+  <script src="/i-port-site/assets/js/core.js"></script>
+  <script src="/i-port-site/assets/js/admin.js"></script>
+</body>
+</html>

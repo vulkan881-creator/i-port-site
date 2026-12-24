@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--SEO-->
+  <meta name="theme-color" content="#08090B">
+  <link rel="manifest" href="/i-port-site/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/i-port-site/assets/css/app.css">
+  <link rel="icon" href="/i-port-site/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div data-header></div>
+
+  <main id="main" class="section section--tight">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:18px">
+        <div>
+          <span class="eyebrow">Каталог</span>
+          <h1 class="h2" style="margin-top:10px">iPhone в наличии</h1>
+        </div>
+        <div class="catalog-toolbar" style="margin:0">
+          <button class="btn btn--ghost btn--sm filter-fab" type="button" id="openFilters">Фильтры</button>
+          <label class="sr-only" for="sortSelect">Сортировка</label>
+          <select class="select" id="sortSelect" style="width:auto;min-width:200px">
+            <option value="new">Сначала новые</option>
+            <option value="price_asc">Цена: по возрастанию</option>
+            <option value="price_desc">Цена: по убыванию</option>
+            <option value="condition">По состоянию</option>
+            <option value="popular">По популярности</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filters filters--desktop" id="filtersDesktop" aria-label="Фильтры"></aside>
+
+        <div>
+          <p class="catalog-count" id="count" aria-live="polite">Загрузка…</p>
+          <div class="grid grid--3" id="grid" style="margin-top:14px"></div>
+          <div class="row" style="justify-content:center;margin-top:26px" id="pager"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Мобильная панель фильтров -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="filtersSheet" role="dialog" aria-modal="true" aria-label="Фильтры">
+    <div class="sheet__handle"></div>
+    <div class="sheet__head">
+      <h2 class="h3">Фильтры</h2>
+      <button class="icon-btn" type="button" id="closeFilters" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="filtersMobile"></div>
+    <div class="row" style="margin-top:18px;gap:10px">
+      <button class="btn btn--ghost" type="button" id="resetFiltersMobile" style="flex:1">Сбросить</button>
+      <button class="btn btn--primary" type="button" id="applyFiltersMobile" style="flex:1">Показать</button>
+    </div>
+  </div>
+
+  <div data-footer></div>
+  <div data-tabbar></div>
+
+  <script src="/i-port-site/assets/js/core.js"></script>
+  <script src="/i-port-site/assets/js/cards.js"></script>
+  <script src="/i-port-site/assets/js/catalog.js"></script>
+</body>
+</html>

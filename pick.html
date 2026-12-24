@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--SEO-->
+  <meta name="theme-color" content="#08090B">
+  <link rel="manifest" href="/i-port-site/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/i-port-site/assets/css/app.css">
+  <link rel="icon" href="/i-port-site/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div data-header></div>
+
+  <main id="main">
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:20px">
+          <div>
+            <span class="eyebrow">Подбор</span>
+            <h1 class="h2" style="margin-top:10px">Поможем выбрать</h1>
+            <p class="lead" style="margin-top:10px;max-width:560px">Семь вопросов — и покажем до трёх моделей из каталога с объяснением, почему они подходят.</p>
+          </div>
+        </div>
+
+        <div class="wizard">
+          <div>
+            <div class="wizard__steps" id="steps" aria-hidden="true"></div>
+            <div class="card">
+              <div class="wizard__panel" id="panel"></div>
+              <div class="wizard__nav">
+                <button class="btn btn--ghost" type="button" id="prevBtn">← Назад</button>
+                <button class="btn btn--primary" type="button" id="nextBtn" style="margin-left:auto">Далее →</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="result-card">
+            <span class="eyebrow">Ваши ответы</span>
+            <div id="answers" style="margin-top:12px;display:grid;gap:8px;font-size:14px"></div>
+          </aside>
+        </div>
+
+        <div id="results" style="margin-top:34px"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div data-tabbar></div>
+
+  <script src="/i-port-site/assets/js/core.js"></script>
+  <script src="/i-port-site/assets/js/cards.js"></script>
+  <script src="/i-port-site/assets/js/pick.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--SEO-->
+  <meta name="theme-color" content="#08090B">
+  <link rel="manifest" href="/i-port-site/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/i-port-site/assets/css/app.css">
+  <link rel="icon" href="/i-port-site/assets/img/favicon.svg" type="image/svg+xml">
+  <!--JSONLD-->
+</head>
+<body>
+  <div data-header></div>
+
+  <main id="main">
+    <div class="container">
+      <nav aria-label="Хлебные крошки" style="padding-top:18px;font-size:13.5px" class="muted">
+        <a href="/catalog" style="color:var(--muted)">Каталог</a> <span aria-hidden="true">/</span>
+        <span id="crumb" style="color:var(--text)">…</span>
+      </nav>
+
+      <div class="product-page" id="productPage">
+        <div class="skeleton" style="height:480px"></div>
+        <div class="skeleton" style="height:420px"></div>
+      </div>
+
+      <section class="section section--tight" id="passportSection" hidden>
+        <div class="section-head" style="margin-bottom:18px">
+          <div>
+            <span class="eyebrow">Паспорт проверки</span>
+            <h2 class="h3" style="margin-top:10px">Что проверено в этом устройстве</h2>
+          </div>
+          <p class="lead" style="max-width:420px;font-size:14px">Полный IMEI и серийный номер не публикуем — только последние 4 цифры. Их можно сверить на встрече.</p>
+        </div>
+        <div class="passport" id="passport"></div>
+      </section>
+
+      <section class="section section--tight" id="relatedSection" hidden>
+        <h2 class="h3" style="margin-bottom:18px">Похожие устройства</h2>
+        <div class="grid grid--4" id="related"></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-footer></div>
+  <div data-tabbar></div>
+
+  <script src="/i-port-site/assets/js/core.js"></script>
+  <script src="/i-port-site/assets/js/cards.js"></script>
+  <script src="/i-port-site/assets/js/product.js"></script>
+</body>
+</html>
