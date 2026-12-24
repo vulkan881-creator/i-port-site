@@ -9,11 +9,11 @@
   var $ = IPORT.$, $$ = IPORT.$$, esc = IPORT.esc, money = IPORT.money;
 
   var COLORS = [
-    { key: "midnight", label: "Тёмная ночь", hex: "#2B2F36", img: "/i-port-site/assets/img/demo/14-midnight.webp" },
-    { key: "starlight", label: "Сияющая звезда", hex: "#EDE6DA", img: "/i-port-site/assets/img/demo/14-starlight.webp" },
-    { key: "blue", label: "Синий", hex: "#276C8C", img: "/i-port-site/assets/img/demo/14-blue.webp" },
-    { key: "purple", label: "Фиолетовый", hex: "#7B6BA8", img: "/i-port-site/assets/img/demo/14-purple.webp" },
-    { key: "red", label: "Красный", hex: "#B7272F", img: "/i-port-site/assets/img/demo/14-red.webp" }
+    { key: "midnight", label: "Тёмная ночь", hex: "#2B2F36", img: "./assets/img/demo/14-midnight.webp" },
+    { key: "starlight", label: "Сияющая звезда", hex: "#EDE6DA", img: "./assets/img/demo/14-starlight.webp" },
+    { key: "blue", label: "Синий", hex: "#276C8C", img: "./assets/img/demo/14-blue.webp" },
+    { key: "purple", label: "Фиолетовый", hex: "#7B6BA8", img: "./assets/img/demo/14-purple.webp" },
+    { key: "red", label: "Красный", hex: "#B7272F", img: "./assets/img/demo/14-red.webp" }
   ];
 
   function initHero(shop) {
@@ -105,7 +105,7 @@
     host.innerHTML = '<div class="skeleton" style="height:320px"></div><div class="skeleton" style="height:320px"></div><div class="skeleton" style="height:320px"></div><div class="skeleton" style="height:320px"></div>';
     IPORT.api("/api/products?perPage=4&sort=new&status=in_stock,reserved").then(function (data) {
       if (!data.items.length) {
-        host.innerHTML = '<div class="empty-state"><p>Пока нет устройств в наличии.</p><a class="btn btn--ghost" href="/catalog">Открыть каталог</a></div>';
+        host.innerHTML = '<div class="empty-state"><p>Пока нет устройств в наличии.</p><a class="btn btn--ghost" href="./catalog.html">Открыть каталог</a></div>';
         return;
       }
       host.innerHTML = data.items.map(function (it) { return IPORT.productCard(it); }).join("");
@@ -131,7 +131,7 @@
         "</div>" +
         '<p class="muted" style="margin-top:14px">' + esc(shop.sellerExperience || "Проверяю каждое устройство лично перед продажей.") + "</p>" +
         '<div class="row" style="margin-top:16px">' +
-          '<a class="btn btn--primary btn--sm" href="/seller">Подробнее</a>' +
+          '<a class="btn btn--primary btn--sm" href="./seller.html">Подробнее</a>' +
           (shop.telegram ? '<a class="btn btn--light btn--sm" href="https://t.me/' + esc(shop.telegram) + '" target="_blank" rel="noopener">Telegram</a>' : "") +
         "</div>" +
       "</article>" +

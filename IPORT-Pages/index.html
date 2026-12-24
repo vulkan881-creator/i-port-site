@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!--SEO-->
+  <title>I’PORT · Витрина</title>
   <meta name="theme-color" content="#08090B">
-  <link rel="manifest" href="/i-port-site/manifest.webmanifest">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/i-port-site/assets/css/app.css">
-  <link rel="icon" href="/i-port-site/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
   <!--JSONLD-->
 </head>
-<body>
+<body><div style="background:#44213b;color:white;text-align:center;padding:8px;font:14px system-ui">Демо · Товары и цены для примера. Заявки не отправляются.</div>
   <div data-header></div>
 
   <main id="main">
@@ -25,8 +25,8 @@
           <h1 class="h1" id="heroTitle">Твой следующий iPhone.<br><span class="accent-line">Уже в наличии.</span></h1>
           <p class="lead" id="heroSubtitle">Покупай проверенные iPhone, продавай свой или обменивай с доплатой.</p>
           <div class="hero-cta">
-            <a class="btn btn--primary btn--lg" href="/catalog">Смотреть каталог <span class="arrow">→</span></a>
-            <a class="btn btn--ghost btn--lg" href="/sell">Оценить свой iPhone</a>
+            <a class="btn btn--primary btn--lg" href="./catalog.html">Смотреть каталог <span class="arrow">→</span></a>
+            <a class="btn btn--ghost btn--lg" href="./sell.html">Оценить свой iPhone</a>
           </div>
           <div class="hero-meta">
             <span data-ico="shield">Проверка по 14 пунктам</span>
@@ -38,7 +38,7 @@
         <div class="hero-device" aria-hidden="true">
           <div class="hero-device-glow" id="heroGlow"></div>
           <div class="hero-phone" id="heroPhone">
-            <img id="heroPhoneImg" src="/i-port-site/assets/img/demo/14-midnight.webp" alt="iPhone 14, вид сзади" width="432" height="866">
+            <img id="heroPhoneImg" src="./assets/img/demo/14-midnight.webp" alt="iPhone 14, вид сзади" width="432" height="866">
           </div>
           <div style="position:relative;z-index:2">
             <div class="hero-colors" id="heroColors" role="group" aria-label="Выбор цвета устройства"></div>
@@ -53,25 +53,25 @@
       <div class="container">
         <h2 class="h3" id="tilesTitle" style="margin-bottom:20px">С чего начнём</h2>
         <div class="tiles">
-          <a class="tile fade-up" href="/catalog">
+          <a class="tile fade-up" href="./catalog.html">
             <span class="tile-ico" data-ico="grid"></span>
             <span class="tile-title">Купить</span>
             <span class="tile-desc">Актуальный каталог с фильтрами по памяти, состоянию и цене.</span>
             <span class="tile-count"><b data-count="inStock">—</b> в наличии</span>
           </a>
-          <a class="tile fade-up" href="/sell">
+          <a class="tile fade-up" href="./sell.html">
             <span class="tile-ico" data-ico="wallet"></span>
             <span class="tile-title">Продать</span>
             <span class="tile-desc">Оценка выкупа за 9 шагов — предварительно, по вашим фото.</span>
             <span class="tile-count">оценка <b>за 2 минуты</b></span>
           </a>
-          <a class="tile fade-up" href="/tradein">
+          <a class="tile fade-up" href="./tradein.html">
             <span class="tile-ico" data-ico="swap"></span>
             <span class="tile-title">Обменять</span>
             <span class="tile-desc">Сдайте свой — доплатите разницу за новую модель.</span>
             <span class="tile-count"><b data-count="models">—</b> моделей в наличии</span>
           </a>
-          <a class="tile fade-up" href="/pick">
+          <a class="tile fade-up" href="./pick.html">
             <span class="tile-ico" data-ico="sparkle"></span>
             <span class="tile-title">Подобрать</span>
             <span class="tile-desc">Ответьте на 7 вопросов — покажем до трёх подходящих.</span>
@@ -120,7 +120,7 @@
             <span class="eyebrow">В наличии сейчас</span>
             <h2 class="h2" id="catalogTitle" style="margin-top:10px">Свежие поступления</h2>
           </div>
-          <a class="btn btn--ghost" href="/catalog">Весь каталог <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="./catalog.html">Весь каталог <span class="arrow">→</span></a>
         </div>
         <div class="grid grid--4" id="homeProducts" aria-live="polite"></div>
       </div>
@@ -136,13 +136,13 @@
               <span class="tile-ico" data-ico="wallet"></span>
               <h3 class="h3">Выкуп за один визит</h3>
               <p class="muted">Оцените телефон онлайн, оставьте заявку — продавец подтвердит цену после осмотра. Деньги сразу.</p>
-              <a class="btn btn--primary" href="/sell" style="margin-top:auto;align-self:flex-start">Рассчитать выкуп</a>
+              <a class="btn btn--primary" href="./sell.html" style="margin-top:auto;align-self:flex-start">Рассчитать выкуп</a>
             </article>
             <article class="card" style="display:flex;flex-direction:column;gap:14px;min-height:260px">
               <span class="tile-ico" data-ico="swap"></span>
               <h3 class="h3">Обмен с доплатой</h3>
               <p class="muted">Выберите, что хотите получить, а мы посчитаем, сколько доплатить за разницу.</p>
-              <a class="btn btn--accent2" href="/tradein" style="margin-top:auto;align-self:flex-start">Собрать обмен</a>
+              <a class="btn btn--accent2" href="./tradein.html" style="margin-top:auto;align-self:flex-start">Собрать обмен</a>
             </article>
           </div>
         </div>
@@ -157,7 +157,7 @@
             <span class="eyebrow">Кто продаёт</span>
             <h2 class="h2" id="sellerTitle" style="margin-top:10px">Продавец, а не витрина</h2>
           </div>
-          <a class="btn btn--dark" href="/seller">Страница продавца <span class="arrow">→</span></a>
+          <a class="btn btn--dark" href="./seller.html">Страница продавца <span class="arrow">→</span></a>
         </div>
         <div class="grid grid--2" id="sellerPreview"></div>
       </div>
@@ -175,7 +175,8 @@
   <div data-footer></div>
   <div data-tabbar></div>
 
-  <script src="/i-port-site/assets/js/core.js"></script>
-  <script src="/i-port-site/assets/js/home.js"></script>
+  <script src="./assets/js/demo.js"></script><script src="./assets/js/core.js"></script>
+  <script src="./assets/js/cards.js"></script>
+  <script src="./assets/js/home.js"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
 
     return (
       '<article class="product-card' + (opts.reveal === false ? "" : " fade-up") + '" data-slug="' + esc(item.slug) + '">' +
-        '<a class="product-card__media" href="/t/' + esc(item.slug) + '" aria-label="' + esc(title) + '">' +
+        '<a class="product-card__media" href="./product.html?slug=' + esc(item.slug) + '" aria-label="' + esc(title) + '">' +
           media +
           '<span class="product-card__badges">' + statusBadge(item) +
             (item.warrantyDays ? '<span class="badge badge--dim">Гарантия ' + item.warrantyDays + " дн.</span>" : "") +
@@ -41,13 +41,13 @@
           '<button class="icon-btn js-cmp' + (cmp ? " is-active" : "") + '" type="button" aria-label="Сравнить" aria-pressed="' + cmp + '" data-cmp="' + esc(item.slug) + '">' + icon("chart", 18) + "</button>" +
         "</span>" +
         '<div class="product-card__body">' +
-          '<a class="product-card__title" href="/t/' + esc(item.slug) + '">' + esc(title) + "</a>" +
+          '<a class="product-card__title" href="./product.html?slug=' + esc(item.slug) + '">' + esc(title) + "</a>" +
           '<span class="product-card__sub">' + esc(sub) + "</span>" +
           (item.hasRepairs ? '<span class="product-card__sub" style="color:var(--warn)">Есть ремонт</span>' : "") +
           '<span class="product-card__price">' + money(item.price) + "</span>" +
           '<div class="product-card__foot">' +
-            '<a class="btn btn--primary btn--sm" href="/t/' + esc(item.slug) + '">Подробнее</a>' +
-            '<a class="btn btn--ghost btn--sm" href="/tradein?to=' + esc(item.slug) + '">Обмен</a>' +
+            '<a class="btn btn--primary btn--sm" href="./product.html?slug=' + esc(item.slug) + '">Подробнее</a>' +
+            '<a class="btn btn--ghost btn--sm" href="./tradein.html?to=' + esc(item.slug) + '">Обмен</a>' +
           "</div>" +
         "</div>" +
       "</article>"

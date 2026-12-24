@@ -57,7 +57,7 @@
       specs.push(["Камера", item.modelInfo.camera]);
     }
 
-    var tgShare = "https://t.me/share/url?url=" + encodeURIComponent(location.origin + "/t/" + item.slug) +
+    var tgShare = "https://t.me/share/url?url=" + encodeURIComponent(new URL("./product.html?slug=", location.href).href + item.slug) +
       "&text=" + encodeURIComponent(item.model + " " + item.storage + " ГБ, " + item.colorLabel + " — " + money(item.price));
 
     page.innerHTML =
@@ -81,7 +81,7 @@
           (item.status === "in_stock" || item.status === "reserved"
             ? '<button class="btn btn--primary btn--lg" type="button" id="buyBtn" style="flex:1">Купить</button>'
             : '<button class="btn btn--primary btn--lg" type="button" id="buyBtn" style="flex:1">Уточнить наличие</button>') +
-          '<a class="btn btn--accent2 btn--lg" href="/tradein?to=' + esc(item.slug) + '">Обменять</a>' +
+          '<a class="btn btn--accent2 btn--lg" href="./tradein.html?to=' + esc(item.slug) + '">Обменять</a>' +
         "</div>" +
         '<div class="row" style="gap:8px">' +
           '<button class="icon-btn js-fav" type="button" data-fav="' + esc(item.slug) + '" aria-label="В избранное">' + icon(IPORT.isFav(item.slug) ? "heartFill" : "heart", 18) + "</button>" +
@@ -135,7 +135,7 @@
     var copyBtn = $("#copyLink");
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
-        var url = location.origin + "/t/" + item.slug;
+        var url = new URL("./product.html?slug=", location.href).href + item.slug;
         (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
           IPORT.toast("Ссылка скопирована", "ok");
         }).catch(function () { IPORT.toast("Не удалось скопировать", "err"); });
@@ -186,7 +186,7 @@
           '<input type="hidden" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
           '<label class="row" style="gap:8px;font-size:13px;align-items:flex-start">' +
             '<input type="checkbox" id="lfConsent" required style="margin-top:3px">' +
-            '<span class="muted">Согласен на обработку персональных данных для ответа на заявку. <a href="/privacy" style="text-decoration:underline">Политика</a></span>' +
+            '<span class="muted">Согласен на обработку персональных данных для ответа на заявку. <a href="./privacy.html" style="text-decoration:underline">Политика</a></span>' +
           "</label>" +
           '<button class="btn btn--primary btn--block" type="submit" id="lfSubmit">Отправить заявку</button>' +
           '<p class="muted" id="lfStatus" style="font-size:13px" role="status"></p>' +
@@ -259,7 +259,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var slug = slugFromUrl();
     if (!slug) {
-      $("#productPage").innerHTML = '<div class="empty-state"><p>Устройство не найдено.</p><a class="btn btn--ghost" href="/catalog">В каталог</a></div>';
+      $("#productPage").innerHTML = '<div class="empty-state"><p>Устройство не найдено.</p><a class="btn btn--ghost" href="./catalog.html">В каталог</a></div>';
       return;
     }
     IPORT.boot().then(function () {
@@ -267,7 +267,7 @@
         render(data.item, data.shop);
         IPORT.bindCardEvents(document);
       }).catch(function (e) {
-        $("#productPage").innerHTML = '<div class="empty-state"><p>' + esc(e.message || "Устройство не найдено") + '</p><a class="btn btn--ghost" href="/catalog">В каталог</a></div>';
+        $("#productPage").innerHTML = '<div class="empty-state"><p>' + esc(e.message || "Устройство не найдено") + '</p><a class="btn btn--ghost" href="./catalog.html">В каталог</a></div>';
       });
     });
   });

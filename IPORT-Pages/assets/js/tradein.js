@@ -153,7 +153,7 @@
           targetProductId: target.id,
           targetTitle: target.model + " " + target.storage + " ГБ, " + target.colorLabel,
           extraPrice: calc ? calc.extra : null,
-          page: "/tradein",
+          page: "./tradein.html",
           website: form.website.value,
           ts: ts,
           consent: true

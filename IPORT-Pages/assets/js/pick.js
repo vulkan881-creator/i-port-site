@@ -155,7 +155,7 @@
           type: "restock", name: $("#rsName").value.trim(), contact: contact,
           comment: $("#rsComment").value.trim(),
           specs: "Бюджет до " + money(parseInt(answers.budget, 10) || 0) + ", от " + answers.storage + " ГБ",
-          page: "/pick", ts: ts, consent: true
+          page: "./pick.html", ts: ts, consent: true
         }
       }).then(function (res) {
         $("#rsStatus").textContent = "Заявка принята: " + res.code;

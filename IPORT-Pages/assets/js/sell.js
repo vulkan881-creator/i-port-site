@@ -211,7 +211,7 @@
 
     actions.style.display = "flex";
     var tradeLink = $("#tradeLink");
-    if (tradeLink) tradeLink.href = "/tradein?model=" + encodeURIComponent(state.model) + "&storage=" + (state.storage || 128);
+    if (tradeLink) tradeLink.href = "./tradein.html?model=" + encodeURIComponent(state.model) + "&storage=" + (state.storage || 128);
     var tgLink = $("#tgLink");
     var shop = IPORT.getShop() && IPORT.getShop().shop;
     if (tgLink && shop && shop.telegram) tgLink.href = "https://t.me/" + shop.telegram;
@@ -299,7 +299,7 @@
           screen: state.screen, body: state.body, repairs: state.repairs,
           functions: state.functions, kit: state.kit,
           photos: state.photos,
-          page: "/sell",
+          page: "./sell.html",
           website: form.website.value,
           ts: ts,
           consent: true

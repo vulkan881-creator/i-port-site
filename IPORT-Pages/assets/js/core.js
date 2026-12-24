@@ -41,33 +41,7 @@
 
   /* ---------- API ---------- */
 
-  function api(path, opts) {
-    opts = opts || {};
-    var init = {
-      method: opts.method || "GET",
-      headers: Object.assign({ "X-Requested-With": "iport" }, opts.headers || {}),
-      credentials: "same-origin"
-    };
-    if (opts.body != null) {
-      init.headers["Content-Type"] = "application/json";
-      init.body = JSON.stringify(opts.body);
-    }
-    return fetch(path, init).then(function (r) {
-      return r.json().catch(function () { return { ok: false, error: "Некорректный ответ сервера" }; })
-        .then(function (data) {
-          if (!r.ok || data.ok === false) {
-            var err = new Error(data.error || ("Ошибка " + r.status));
-            err.status = r.status;
-            err.data = data;
-            throw err;
-          }
-          return data;
-        });
-    });
-  }
-
-  /* ---------- Иконки ---------- */
-
+  const api = window.demoAPI;
   var ICONS = {
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
@@ -181,19 +155,19 @@
   /* ---------- Шапка / таббар / футер ---------- */
 
   var NAV = [
-    { href: "/catalog", label: "Каталог", key: "catalog" },
-    { href: "/sell", label: "Выкуп", key: "sell" },
-    { href: "/tradein", label: "Обмен", key: "tradein" },
-    { href: "/pick", label: "Подбор", key: "pick" },
-    { href: "/seller", label: "Продавец", key: "seller" }
+    { href: "./catalog.html", label: "Каталог", key: "catalog" },
+    { href: "./sell.html", label: "Выкуп", key: "sell" },
+    { href: "./tradein.html", label: "Обмен", key: "tradein" },
+    { href: "./pick.html", label: "Подбор", key: "pick" },
+    { href: "./seller.html", label: "Продавец", key: "seller" }
   ];
 
   function currentKey() {
-    var p = location.pathname;
+    var p = location.pathname.replace(/^.*\//,"/").replace(/\.html$/,"");
     if (p === "/" || p === "/index.html") return "home";
     if (p.indexOf("/catalog") === 0) return "catalog";
     if (p.indexOf("/t/") === 0 || p.indexOf("/product") === 0) return "catalog";
-    if (p.indexOf("/sell") === 0) return "sell";
+    if (p === "/sell" || p === "/sell.html") return "sell";
     if (p.indexOf("/tradein") === 0) return "tradein";
     if (p.indexOf("/pick") === 0) return "pick";
     if (p.indexOf("/seller") === 0) return "seller";
@@ -210,7 +184,7 @@
     host.innerHTML =
       '<a class="skip-link" href="#main">К содержанию</a>' +
       '<header class="topbar"><div class="container">' +
-        '<a class="logo" href="/" aria-label="' + esc(name) + ' — на главную">' +
+        '<a class="logo" href="./index.html" aria-label="' + esc(name) + ' — на главную">' +
           '<span class="logo-mark" aria-hidden="true">' + esc(logoMark) + "</span>" +
           "<span>" + esc(name) + "</span></a>" +
         '<nav class="nav" aria-label="Основная навигация">' +
@@ -219,7 +193,7 @@
           }).join("") +
         "</nav>" +
         '<div class="topbar-actions">' +
-          '<a class="icon-btn" href="/catalog?fav=1" aria-label="Избранное">' + icon("heart", 19) + "</a>" +
+          '<a class="icon-btn" href="./catalog.html?fav=1" aria-label="Избранное">' + icon("heart", 19) + "</a>" +
           (shop && shop.telegram
             ? '<a class="btn btn--primary btn--sm hide-mobile" href="https://t.me/' + esc(shop.telegram) + '" target="_blank" rel="noopener">Написать</a>'
             : "") +
@@ -233,11 +207,11 @@
     var key = currentKey();
     var favs = readList(FAV).length;
     var tabs = [
-      { href: "/", label: "Главная", ic: "home", key: "home" },
-      { href: "/catalog", label: "Каталог", ic: "grid", key: "catalog" },
-      { href: "/sell", label: "Оценить", ic: "bolt", key: "sell" },
-      { href: "/catalog?fav=1", label: "Избранное", ic: "heart", key: "favs", badge: favs },
-      { href: "/seller", label: "Контакты", ic: "phone", key: "seller" }
+      { href: "./index.html", label: "Главная", ic: "home", key: "home" },
+      { href: "./catalog.html", label: "Каталог", ic: "grid", key: "catalog" },
+      { href: "./sell.html", label: "Оценить", ic: "bolt", key: "sell" },
+      { href: "./catalog.html?fav=1", label: "Избранное", ic: "heart", key: "favs", badge: favs },
+      { href: "./seller.html", label: "Контакты", ic: "phone", key: "seller" }
     ];
     host.innerHTML = '<nav class="tabbar" aria-label="Мобильная навигация">' +
       tabs.map(function (t) {
@@ -258,18 +232,18 @@
       '<footer class="footer"><div class="container">' +
         '<div class="footer-grid">' +
           "<div>" +
-            '<a class="logo" href="/"><span class="logo-mark" aria-hidden="true">' + esc(name.slice(0, 1)) + "</span><span>" + esc(name) + "</span></a>" +
+            '<a class="logo" href="./index.html"><span class="logo-mark" aria-hidden="true">' + esc(name.slice(0, 1)) + "</span><span>" + esc(name) + "</span></a>" +
             '<p class="muted" style="margin-top:12px;font-size:14px;max-width:280px">' + esc(shop && shop.tagline ? shop.tagline : "iPhone с проверкой и гарантией") + (city ? " · " + esc(city) : "") + "</p>" +
           "</div>" +
           "<div><h4>Покупателю</h4>" +
-            '<a href="/catalog">Каталог</a><a href="/pick">Умный подбор</a><a href="/tradein">Обмен с доплатой</a></div>' +
+            '<a href="./catalog.html">Каталог</a><a href="./pick.html">Умный подбор</a><a href="./tradein.html">Обмен с доплатой</a></div>' +
           "<div><h4>Продать</h4>" +
-            '<a href="/sell">Калькулятор выкупа</a><a href="/seller">Условия выкупа</a><a href="/seller#reviews">Отзывы</a></div>' +
+            '<a href="./sell.html">Калькулятор выкупа</a><a href="./seller.html">Условия выкупа</a><a href="./seller.html#reviews">Отзывы</a></div>' +
           "<div><h4>Связь</h4>" +
             (shop && shop.telegram ? '<a href="https://t.me/' + esc(shop.telegram) + '" target="_blank" rel="noopener">Telegram</a>' : "") +
             (shop && shop.avitoUrl ? '<a href="' + esc(shop.avitoUrl) + '" target="_blank" rel="noopener">Авито</a>' : "") +
             (shop && shop.phone ? '<a href="tel:' + esc(shop.phone.replace(/[^\d+]/g, "")) + '">' + esc(shop.phone) + "</a>" : "") +
-            '<a href="/privacy">Персональные данные</a>' +
+            '<a href="./privacy.html">Персональные данные</a>' +
           "</div>" +
         "</div>" +
         '<div class="footer-bottom">' +
@@ -347,11 +321,4 @@
     document.addEventListener("DOMContentLoaded", boot);
   }
 
-  /* ---------- PWA ---------- */
-
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/sw.js").catch(function () {});
-    });
-  }
 })();
